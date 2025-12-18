@@ -16,6 +16,7 @@ class CustomCarouselSlider extends StatefulWidget {
   final EdgeInsets margin;
   final BorderRadius borderRadius;
   final BoxFit fit;
+  final Function(int index)? onImageTap;
 
   const CustomCarouselSlider({
     Key? key,
@@ -30,6 +31,7 @@ class CustomCarouselSlider extends StatefulWidget {
     this.margin = const EdgeInsets.all(8.0),
     this.borderRadius = const BorderRadius.all(Radius.circular(8.0)),
     this.fit = BoxFit.cover,
+    required this.onImageTap,
   }) : super(key: key);
 
   @override
@@ -96,42 +98,49 @@ class _CustomCarouselSliderState extends State<CustomCarouselSlider> {
         children: [
           // Main carousel
           GestureDetector(
-            onPanDown: (_) => _stopAutoplay(),
-            onPanEnd: (_) {
-              if (widget.autoplay) {
-                _startAutoplay();
-              }
-            },
+            // onPanDown: (_) => _stopAutoplay(),
+            // onPanEnd: (_) {
+            //   if (widget.autoplay) {
+            //     _startAutoplay();
+            //   }
+            // },
             child: PageView.builder(
               controller: _pageController,
               onPageChanged: _onPageChanged,
               itemCount: widget.imageUrls.length,
               itemBuilder: (context, index) {
-                return Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 4.0),
-                  child: ClipRRect(
-                    borderRadius: widget.borderRadius,
-                    child: CachedNetworkImage(
-                      imageUrl: widget.imageUrls[index],
-                      fit: widget.fit,
-                      width: widget.width,
-                      height: widget.height,
-                      placeholder: (context, url) => Container(
-                        color: Colors.white10,
-                        child: Center(
-                          child: LoadingAnimationWidget.dotsTriangle(
-                            color: Colors.white,
-                            size: 50,
+                return GestureDetector(
+                  onTap: () {
+                    if (widget.onImageTap != null) {
+                      widget.onImageTap!(index);
+                    }
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 4.0),
+                    child: ClipRRect(
+                      borderRadius: widget.borderRadius,
+                      child: CachedNetworkImage(
+                        imageUrl: widget.imageUrls[index],
+                        fit: widget.fit,
+                        width: widget.width,
+                        height: widget.height,
+                        placeholder: (context, url) => Container(
+                          color: Colors.white10,
+                          child: Center(
+                            child: LoadingAnimationWidget.dotsTriangle(
+                              color: Colors.green,
+                              size: 50,
+                            ),
                           ),
                         ),
-                      ),
-                      errorWidget: (context, url, error) => Container(
-                        color: Colors.white10,
-                        child: const Center(
-                          child: Icon(
-                            Icons.error_outline,
-                            size: 50,
-                            color: Colors.grey,
+                        errorWidget: (context, url, error) => Container(
+                          color: Colors.white10,
+                          child: const Center(
+                            child: Icon(
+                              Icons.error_outline,
+                              size: 50,
+                              color: Colors.green,
+                            ),
                           ),
                         ),
                       ),
@@ -152,12 +161,14 @@ class _CustomCarouselSliderState extends State<CustomCarouselSlider> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: widget.imageUrls.asMap().entries.map((entry) {
                   return Container(
-                    width: 8,
-                    height: 8,
+                    width: 10,
+                    height: 10,
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: _currentIndex == entry.key ? widget.indicatorActiveColor : widget.indicatorInactiveColor,
+                      color: _currentIndex == entry.key
+                          ? widget.indicatorActiveColor
+                          : widget.indicatorInactiveColor,
                     ),
                   );
                 }).toList(),

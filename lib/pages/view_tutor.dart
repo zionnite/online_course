@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:online_course/pages/view_course_detail.dart';
+import 'package:online_course/utils/custom_colors.dart';
 import 'package:online_course/widget/basic_course_widget.dart';
 
-class ViewAgent extends StatefulWidget {
-  const ViewAgent({super.key});
+class ViewTutor extends StatefulWidget {
+  const ViewTutor({super.key});
 
   @override
-  State<ViewAgent> createState() => _ViewAgentState();
+  State<ViewTutor> createState() => _ViewTutorState();
 }
 
-class _ViewAgentState extends State<ViewAgent> {
+class _ViewTutorState extends State<ViewTutor> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,12 +53,16 @@ class _ViewAgentState extends State<ViewAgent> {
                               height: 50,
                               width: 50,
                               decoration: BoxDecoration(
-                                color: Color(0xffE9EDF0),
+                                // color: accentColor,
                                 borderRadius: BorderRadius.circular(25),
+                                border: Border.all(
+                                  color: secondaryColor,
+                                  width: 0.3,
+                                ),
                               ),
                               child: Icon(
                                 BoxIcons.bx_chevron_left,
-                                color: Colors.blue,
+                                color: colorBlack,
                                 size: 25,
                               ),
                             ),
@@ -67,7 +72,7 @@ class _ViewAgentState extends State<ViewAgent> {
                             'View Tutor',
                             style: TextStyle(
                               fontSize: 20,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ],
@@ -78,7 +83,7 @@ class _ViewAgentState extends State<ViewAgent> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.blue, width: 0.3),
+                        border: Border.all(color: secondaryColor, width: 0.3),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 20.0),
@@ -119,7 +124,7 @@ class _ViewAgentState extends State<ViewAgent> {
                                           Icon(BoxIcons.bx_home, size: 15),
                                           SizedBox(width: 5),
                                           Text(
-                                            'Account Agent',
+                                            'Creator Account',
                                             style: TextStyle(
                                               fontSize: 13,
                                               fontWeight: FontWeight.w400,
@@ -181,7 +186,7 @@ class _ViewAgentState extends State<ViewAgent> {
                                       },
                                       child: Container(
                                         decoration: BoxDecoration(
-                                          color: Colors.blue.shade600,
+                                          color: primaryColor,
                                           borderRadius: BorderRadius.circular(
                                             30,
                                           ),
@@ -194,7 +199,7 @@ class _ViewAgentState extends State<ViewAgent> {
                                           child: Row(
                                             children: [
                                               Text(
-                                                'Follow Agent',
+                                                'Follow Tutor',
                                                 textAlign: TextAlign.center,
                                                 style: TextStyle(
                                                   color: Colors.white,
@@ -218,7 +223,7 @@ class _ViewAgentState extends State<ViewAgent> {
                                         color: Colors.white,
                                         borderRadius: BorderRadius.circular(30),
                                         border: Border.all(
-                                          color: Colors.blue,
+                                          color: primaryColor,
                                           width: 1,
                                         ),
                                       ),
@@ -230,7 +235,7 @@ class _ViewAgentState extends State<ViewAgent> {
                                         child: Text(
                                           'Contact',
                                           textAlign: TextAlign.center,
-                                          style: TextStyle(color: Colors.blue),
+                                          style: TextStyle(color: primaryColor),
                                         ),
                                       ),
                                     ),
@@ -270,7 +275,7 @@ class _ViewAgentState extends State<ViewAgent> {
                                 ),
                                 SizedBox(height: 2),
                                 Text(
-                                  'Total Property',
+                                  'Total Course',
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w500,
@@ -334,9 +339,9 @@ class _ViewAgentState extends State<ViewAgent> {
                           },
                           child: BasicCourseWidget(),
                         ),
-                        SizedBox(height: 5),
+                        SizedBox(height: 0),
                         BasicCourseWidget(),
-                        SizedBox(height: 5),
+                        SizedBox(height: 0),
                         BasicCourseWidget(),
                       ],
                     ),

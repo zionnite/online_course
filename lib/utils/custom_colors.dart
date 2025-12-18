@@ -35,6 +35,7 @@ Color colorRed600 = Colors.red.shade600;
 Color colorRed700 = Colors.red.shade700;
 Color colorRed800 = Colors.red.shade800;
 Color colorRed900 = Colors.red.shade900;
+Color settingBackgroundColor = const Color(0xfFE9EBEA);
 
 List<dynamic> splitColorList = [];
 colorFromRbgHex(String hex, {Color defaultColor = Colors.white}) {

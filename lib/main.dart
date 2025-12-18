@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:online_course/pages/all_course.dart';
-import 'package:online_course/pages/all_tutors.dart';
 import 'package:online_course/pages/home_page.dart';
 import 'package:online_course/pages/my_course.dart';
+import 'package:online_course/pages/setting_page.dart';
 import 'package:online_course/utils/custom_colors.dart';
 
 import 'controllers/category_controller.dart';
@@ -61,7 +61,7 @@ class _MyHomePageState extends State<MyHomePage> {
     const TabItem(icon: BoxIcons.bxs_bookmark, title: 'Wish'),
     const TabItem(icon: FontAwesome.hospital_user_solid, title: 'Reviews'),
   ];
-  List pages = [HomePage(), AllCourse(), MyCourse(), WishList(), AllTutors()];
+  List pages = [HomePage(), AllCourse(), MyCourse(), WishList(), SettingPage()];
 
   @override
   Widget build(BuildContext context) {

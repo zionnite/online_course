@@ -1,10 +1,9 @@
-import 'package:apartment/pages/store/add_property.dart';
-import 'package:apartment/widget/property_vertical_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
-
-import 'store/view_product_page.dart';
+import 'package:online_course/pages/view_course_detail.dart';
+import 'package:online_course/utils/custom_colors.dart';
+import 'package:online_course/widget/basic_course_widget.dart';
 
 class ViewUser extends StatefulWidget {
   const ViewUser({super.key});
@@ -54,12 +53,16 @@ class _ViewUserState extends State<ViewUser> {
                               height: 50,
                               width: 50,
                               decoration: BoxDecoration(
-                                color: Color(0xffE9EDF0),
+                                // color: Color(0xffE9EDF0),
                                 borderRadius: BorderRadius.circular(25),
+                                border: Border.all(
+                                  color: secondaryColor,
+                                  width: 0.3,
+                                ),
                               ),
                               child: Icon(
                                 BoxIcons.bx_chevron_left,
-                                color: Colors.blue,
+                                color: colorBlack,
                                 size: 25,
                               ),
                             ),
@@ -69,7 +72,7 @@ class _ViewUserState extends State<ViewUser> {
                             'View User',
                             style: TextStyle(
                               fontSize: 20,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ],
@@ -80,7 +83,7 @@ class _ViewUserState extends State<ViewUser> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.blue, width: 0.3),
+                        border: Border.all(color: secondaryColor, width: 0.3),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 20.0),
@@ -179,11 +182,11 @@ class _ViewUserState extends State<ViewUser> {
                                   Expanded(
                                     child: GestureDetector(
                                       onTap: () {
-                                        Get.to(() => AddPropertyPage());
+                                        // Get.to(() => AddPropertyPage());
                                       },
                                       child: Container(
                                         decoration: BoxDecoration(
-                                          color: Colors.blue.shade600,
+                                          color: primaryColor,
                                           borderRadius: BorderRadius.circular(
                                             30,
                                           ),
@@ -220,7 +223,7 @@ class _ViewUserState extends State<ViewUser> {
                                         color: Colors.white,
                                         borderRadius: BorderRadius.circular(30),
                                         border: Border.all(
-                                          color: Colors.blue,
+                                          color: primaryColor,
                                           width: 1,
                                         ),
                                       ),
@@ -232,7 +235,7 @@ class _ViewUserState extends State<ViewUser> {
                                         child: Text(
                                           'Contact',
                                           textAlign: TextAlign.center,
-                                          style: TextStyle(color: Colors.blue),
+                                          style: TextStyle(color: primaryColor),
                                         ),
                                       ),
                                     ),
@@ -247,7 +250,7 @@ class _ViewUserState extends State<ViewUser> {
 
                     SizedBox(height: 20),
                     Text(
-                      'Property Purchased',
+                      'Course\'s Purchased',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w400,
@@ -263,16 +266,16 @@ class _ViewUserState extends State<ViewUser> {
                         GestureDetector(
                           onTap: () {
                             Get.to(
-                              () => ViewProductPage(),
+                              () => ViewCourseDetail(courseId: '1'),
                               transition: Transition.rightToLeft,
                             );
                           },
-                          child: PropertyVerticalWidget(),
+                          child: BasicCourseWidget(),
                         ),
-                        SizedBox(height: 5),
-                        PropertyVerticalWidget(),
-                        SizedBox(height: 5),
-                        PropertyVerticalWidget(),
+                        SizedBox(height: 0),
+                        BasicCourseWidget(),
+                        SizedBox(height: 0),
+                        BasicCourseWidget(),
                       ],
                     ),
                   ],
